@@ -32,27 +32,15 @@ jobs:
 
   windows:
     runs-on: windows-latest
-    defaults:
-      run:
-        shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
 
-      - uses: msys2/setup-msys2@v2
-        with:
-          msystem: MINGW64
-          update: true
-          install: >-
-            mingw-w64-x86_64-rust
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gtk4
-            mingw-w64-x86_64-libadwaita
-            mingw-w64-x86_64-pkgconf
-            zip
+      - uses: dtolnay/rust-toolchain@stable
 
       - name: Build and package
         env:
           RUST_BACKTRACE: 1
+        shell: bash
         run: |
           cd "${GITHUB_WORKSPACE}"
           cargo build --verbose --release
@@ -74,12 +62,19 @@ jobs:
         with:
           path: artifacts
 
+      - name: Generate SHA-256 checksums
+        run: |
+          cd artifacts
+          sha256sum wooly-paint-linux-arch/*.tar.gz wooly-paint-windows-x86_64/*.zip \
+            | sed 's|[^ ]*/||' > SHA256SUMS.txt
+
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           files: |
             artifacts/wooly-paint-linux-arch/*.tar.gz
             artifacts/wooly-paint-windows-x86_64/*.zip
+            artifacts/SHA256SUMS.txt
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

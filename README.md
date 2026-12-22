@@ -1,72 +1,40 @@
 # wooly-paint
-this was made entirely with 4.6 and cursor's composer 2 \
-(i have not read a single line of code) \
-this is also completely untested on anything but arch
 
-![wooly-paint GUI image](./src/assets/gui-example.png)
-icon made in its own app lmao
+paint program. written in egui for 2.0 (was gtk4 before).
 
-# _
-everything below here is ai generated, trust it as much as you like
-# _
+made entirely with ai. old wooly paint was a mix of cursor composer 2, opus, gpt 5.5, gemini neon and [local-swarm](https://github.com/Ldcracknell/local-swarm) subagents. 
 
-A small raster paint program for the desktop, built with [GTK 4](https://gtk.org/) and [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/). It supports layered documents, common drawing tools, and follows your system light/dark preference.
+the rewrite was neon orchestrating grok 4.7, luna 6, and [local-swarm](https://github.com/Ldcracknell/local-swarm) agents. lots of optimisation with astra 6.3 which used all my usage up. im getting so agentic with it.
+i have not read a single line of the code. mostly tested on arch, barely on windows.
 
-## Features
+![wooly-paint](./src/assets/gui-example.png)
 
-- **Layers** with compositing and undo history
-- **Tools**: brush, pixel, eraser, eyedropper, flood fill, line, rectangle, ellipse, rectangular selection (with move), and hand (pan)
-- **Files**: PNG (single flattened image on open; composite on save) and [OpenRaster](https://www.openraster.org/) (`.ora`) for multi-layer round-trip
+## features
 
-## Prebuilt binaries
+- tabs
+- tools: brush, pixel, eraser, eyedropper, fill, gradient, line, curve, rectangle, ellipse, polygon, text, crop, move, hand
+- selections: rectangle, ellipse, lasso, magic select. move / scale / rotate them, drawing stays inside them
+- layers with opacity, blend modes, locks, merge, reorder
+- colour picker (hsv / rgb / hex), two colours on left and right click
+- palettes, with import / export of hex files
+- open png, jpg, webp, gif, bmp, ora. save as png or ora (ora keeps layers)
+- custom keybinds, pixel grid, rotate / flip canvas
+- GPU compositing option
+- checks github for updates
 
-GitHub Actions builds installable bundles on every run of the **Release build** workflow:
+## install
 
-1. Open the **Actions** tab in this repository and select **Release build**.
-2. Open the latest run and download the **artifacts** at the bottom (Linux `.tar.gz`, Windows `.zip`).
+get the linux `.tar.gz` or windows `.zip` from [releases](https://github.com/Ldcracknell/wooly-paint/releases).
 
-**Linux (Arch-first):** The tarball is built in an [Arch Linux](https://archlinux.org/) container so the `wooly-paint` binary matches Arch’s glibc and GTK stack. Extract it, install `gtk4` and `libadwaita` from pacman if needed, then run `./wooly-paint`. If pinning to the taskbar shows a blank icon when the app is closed, run `./install-portable-menu.sh` once if the archive includes it; otherwise use the manual commands in `README.txt`. Older release tarballs may not ship the script yet.
-
-**Windows:** Unzip and run `run-wooly-paint.cmd` (it sets `PATH` and GTK data dirs). If something is still missing, use [MSYS2](https://www.msys2.org/) MinGW64 with `gtk4` / `libadwaita` as described in the zip’s `README.txt`.
-
-**Tagged releases:** Pushing a git tag matching `v*` (for example `v0.1.0`) attaches the same files to a [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) automatically.
-
-**Package locally** (after `cargo build --release`):
-
-```bash
-./scripts/package-linux-release.sh    # Linux tarball under dist/
-```
-
-On Windows, from an **MSYS2 MinGW64** shell after a release build:
-
-```bash
-bash scripts/package-windows-release.sh
-```
-
-## Requirements
-
-- **Rust** toolchain (2021 edition), e.g. via [rustup](https://rustup.rs/)
-- **GTK 4** and **libadwaita** development packages
-
-## Build and run
+## build
 
 ```bash
 cargo build --release
 ./target/release/wooly-paint
 ```
 
-On non-Windows targets, the build writes `target/<profile>/wooly-paint.desktop` next to the binary so you can launch from a file manager with the correct working directory and icon.
+on linux you need vulkan, wayland/x11 and libxkbcommon dev libs. `./scripts/install-desktop-user.sh` adds a menu entry.
 
-## Optional: user menu entry (Linux)
+## credits
 
-After building, you can install a Freedesktop application entry and icon under `~/.local/share`:
-
-```bash
-./scripts/install-desktop-user.sh
-```
-
-Pass a path to the binary if it is not under `target/release/` or `target/debug/`.
-
-## Windows
-
-Release builds for Windows can embed `src/assets/icon.ico` via the `winres` build dependency when built on Windows with a suitable toolchain.
+tool cursors are from [lucide](https://lucide.dev/) (isc license).
